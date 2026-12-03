@@ -1,0 +1,39 @@
+# Foundry profile for settlement-aware stateful invariant fuzzing (test/foundry/) and Halmos symbolic checks (test/halmos/).
+[profile.default]
+src = "contracts"
+test = "test/foundry"
+out = "out-forge"
+cache_path = "cache-forge"
+libs = ["node_modules"]
+remappings = ["@openzeppelin/=node_modules/@openzeppelin/"]
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+revert_strings = "strip"
+gas_limit = 9223372036854775807
+block_gas_limit = 9223372036854775807
+
+[profile.default.invariant]
+runs = 300
+depth = 60
+fail_on_revert = false
+call_override = false
+timeout = 1800
+
+[profile.halmos]
+src = "contracts"
+test = "test/halmos"
+out = "out-halmos"
+cache_path = "cache-halmos"
+libs = ["node_modules"]
+remappings = ["@openzeppelin/=node_modules/@openzeppelin/"]
+solc_version = "0.8.27"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+revert_strings = "strip"
+gas_limit = 9223372036854775807
+block_gas_limit = 9223372036854775807

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hardhat-and-foundry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile and run Hardhat unit & regression suites
+        run: npx hardhat test
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Run Foundry settlement & invariant smoke suite
+        run: forge test --match-test "test_actionSmoke|test_randomWalk|test_hookReachable|test_hookKeeperPath|test_campaignCounterexample_coarseUnits" -vv

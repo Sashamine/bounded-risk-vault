@@ -1,0 +1,106 @@
+{
+	"fuzzing": {
+		"workers": 1,
+		"workerResetLimit": 50,
+		"timeout": 1800,
+		"testLimit": 0,
+		"shrinkLimit": 5000,
+		"callSequenceLength": 100,
+		"pruneFrequency": 5,
+		"corpusDirectory": "/tmp/v4-medusa-main",
+		"coverageEnabled": true,
+		"coverageFormats": [
+			"html",
+			"lcov"
+		],
+		"coverageExclusions": [],
+		"revertReporterEnabled": false,
+		"targetContracts": ["V5MedusaHarness"],
+		"predeployedContracts": {
+			"V5MultiSettlement": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41",
+			"V5MultiRelayer": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110"
+		},
+		"targetContractsBalances": [],
+		"constructorArgs": {},
+		"deployerAddress": "0xA11cE",
+		"senderAddresses": [
+			"0xA11cE",
+			"0x10000",
+			"0x20000",
+			"0x30000"
+		],
+		"blockNumberDelayMax": 60480,
+		"blockTimestampDelayMax": 604800,
+		"transactionGasLimit": 50000000,
+		"testing": {
+			"stopOnFailedTest": true,
+			"stopOnFailedContractMatching": false,
+			"stopOnNoTests": true,
+			"testAllContracts": false,
+			"testViewMethods": true,
+			"verbosity": 1,
+			"assertionTesting": {
+				"enabled": true,
+				"panicCodeConfig": {
+					"failOnCompilerInsertedPanic": false,
+					"failOnAssertion": true,
+					"failOnArithmeticUnderflow": false,
+					"failOnDivideByZero": false,
+					"failOnEnumTypeConversionOutOfBounds": false,
+					"failOnIncorrectStorageAccess": false,
+					"failOnPopEmptyArray": false,
+					"failOnOutOfBoundsArrayAccess": false,
+					"failOnAllocateTooMuchMemory": false,
+					"failOnCallUninitializedVariable": false
+				}
+			},
+			"propertyTesting": {
+				"enabled": true,
+				"testPrefixes": [
+					"property_"
+				]
+			},
+			"optimizationTesting": {
+				"enabled": true,
+				"testPrefixes": [
+					"optimize_"
+				]
+			},
+			"targetFunctionSignatures": [],
+			"excludeFunctionSignatures": []
+		},
+		"chainConfig": {
+			"codeSizeCheckDisabled": true,
+			"cheatCodes": {
+				"cheatCodesEnabled": true,
+				"enableFFI": false
+			},
+			"skipAccountChecks": true,
+			"forkConfig": {
+				"forkModeEnabled": false,
+				"rpcUrl": "",
+				"rpcBlock": 1,
+				"poolSize": 20
+			}
+		}
+	},
+	"compilation": {
+		"platform": "crytic-compile",
+		"platformConfig": {
+			"target": ".",
+			"solcVersion": "",
+			"exportDirectory": "",
+			"args": []
+		}
+	},
+	"slither": {
+		"useSlither": false,
+		"cachePath": "slither_results.json",
+		"args": []
+	},
+	"logging": {
+		"level": "info",
+		"logDirectory": "",
+		"noColor": false
+	}
+}

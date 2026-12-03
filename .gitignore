@@ -1,0 +1,14 @@
+node_modules/
+artifacts/
+cache/
+cache-forge/
+out-forge/
+cache-halmos/
+out-halmos/
+dist/
+coverage/
+test/medusa/crytic-export/
+.env
+.env.*
+*.log
+.DS_Store
